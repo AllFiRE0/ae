@@ -1,0 +1,4394 @@
+# << Example configuration >>
+# lastchance:    <-- Enchantment name
+#  display: "%group-color%Last Chance"    <-- Display in item lore
+#  description: "Has a chance to heal when on low hearts"    <-- Enchantment Description
+#  applies-to: "Chestplate"    <-- What applies to (display purposes)
+#  type: "DEFENSE"    <-- Enchantment type (controls when enchantment activates)
+#  group: "COMMON"    <-- Enchantment group (For enchanter and right-click random books)
+#  settings:
+#    required-enchants:
+#      - "springs:1" # Can require specific level
+#      - "gears"
+#    not-applyable-with:
+#      - "frozen"
+#  applies:    <-- List of items that it applies
+#    - ALL_CHESTPLATE    <-- Item(s) list
+#  levels:    < -- All Levels are under here
+#    1:     <-- Level indicator
+#      chance: 30    <-- Chance for enchantment to activate
+#      conditions: "%victim health% > 5 : %stop%"    <-- Condition (read more about it at Conditions)
+#      effects:    <-- All enchantment effects
+#        - "ADD_HEALTH:2 %victim%"    <-- Effect(s) list
+
+#  Display (String) (No spaces or enchantment will break)
+#    Determines how will enchantment look in item lore
+
+#  Applies-to (String)
+#    Display used in Custom Enchantment books for %description% variable
+
+#  Group (Setting)
+#    INFO: Create enchantment groups in config.yml under enchanter configuration.
+#   Enchantment groups are used for enchanter, to sell specific type books. You can group them
+#   and add a group-wide color, then obtain it with variable %group-color% (shown in example enchantments below).
+
+#  Enchantment Types List: https://ae.advancedplugins.net/enchantments/creating-enchantments/type-list
+
+#  Applies (Material)
+#    Determines which items will have the effects
+#    The Latest Materials list: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+#    NOTICE: You can use "LEATHER_ARMOR, IRON_ARMOR, CHAIN_ARMOR, GOLD_ARMOR or DIAMOND_ARMOR" to
+#    instantly add availability for all specific armor type pieces.
+#    Use "ALL_ARMOR" to add all armor pieces.
+#    Use "ALL_HELMET" to add all helmets.
+#    Use "ALL_CHESTPLATE" to add all chestplates.
+#    Use "ALL_BOOTS" to add all boots.
+#    Use "ALL_SWORD" to add all swords.
+#    Use "ALL_PICKAXE" to add all pickaxes.
+#    Use "ALL_AXE" to add all axes.
+#    Use "ALL_EDIBLE" to add all foods.
+#    And so on, but make sure to use non-plural names of items!
+
+#  Levels (Numbers)
+#    Effects for each level, use as display in examples.
+
+#  Enchantment Effect List: https://ae.advancedplugins.net/enchantments/creating-enchantments/effect-list
+
+#        # You can use tags <random word>word1,word2,word3</random word>, it will get a random word from listed words.
+#        # You can use tags <random number>x-y</random number> while x < y, it will generate a random number between two given integers.
+#        # e.g.: "STEAL_MONEY:<random number>10000-50000</random number>"
+#        # Use <chance>x</chance> to set per-effect chance, x being a chance percentage.
+#        # e.g.: "POTION:SPEED:1:100 %attacker% <chance>25</chance>"
+
+#        # You also may use %victim% or %attacker% flag to give effects to different players (in ATTACK, BOW, DEATH, KILL_PLAYER and DEFENSE types).
+#        # Example usage: - "POTION:POISON:1:50 %attacker%', this will give Level 2 POISON potion effect to the player who attacked.
+#        # If none is provided, effects will be given to the player who had custom enchanted item.
+#        # You can add %combo% instead of numbers, to use number of combo's player has (eg. to limit combo number: "%combo% > 0 && %combo% < 5 : %continue%')
+#        # You can add %damage% instead of numbers, to use number of damage has been done (for ATTACK and DEFENSE)
+
+#  Area of effect: https://ae.advancedplugins.net/enchantments/radius-of-effect-enchantments
+#  Conditions:  https://ae.advancedplugins.net/enchantments/enchantment-conditions
+
+# Settings for enchantments
+# *** This is not a required configuration section and each enchantment doesn't need to have it ***
+#  settings:
+#    required-enchants:
+#      - "springs"
+#    not-applyable-with:
+#      - "frozen"
+#    removeable: false # Makes enchantment non-removeable with blackscrolls
+#    disable-in-enchanter: true # Players can no longer obtain enchantment from Enchanter
+#    disabled-worlds: # List worlds in which enchantment will not work (cAsE sEnSiTiVe)
+#      - "My_World"
+matrix:
+  display: '%group-color%Матрица'
+  description: |-
+    Шанс предотвратить вражеский
+    урон от стрел по вам.
+  applies-to: Нагрудник
+  type: DEFENSE_PROJECTILE
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 40
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 6
+      cooldown: 40
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 9
+      cooldown: 40
+      effects:
+        - CANCEL_EVENT
+clipping:
+  display: '%group-color%Отсечение'
+  description: |-
+    Шанс отрубить голову врагу
+    при убийстве и подобрать ее.
+  applies-to: Меч, Топор, Булава
+  type: KILL_PLAYER
+  settings:
+    showActionBar: true
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+    - MACE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 600
+      effects:
+        - DROP_HEAD @Victim
+    '2':
+      chance: 10
+      cooldown: 600
+      effects:
+        - DROP_HEAD @Victim
+    '3':
+      chance: 15
+      cooldown: 600
+      effects:
+        - DROP_HEAD @Victim
+        
+mjolnir:
+  display: '%group-color%Мьёльнир'
+  description: |-
+    Шанс обрушить на врага мощную
+    серию молний, которая разрушает
+    броню и отнимает здоровье.
+  applies-to: Булава
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+  - MACE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 30
+      effects:
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+    '2':
+      chance: 6
+      cooldown: 30
+      effects:
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+    '3':
+      chance: 9
+      cooldown: 30
+      effects:
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      - WAIT:10
+      - LIGHTNING @Victim
+      - ADD_DURABILITY_ARMOR:-10 @Victim
+      - STEAL_HEALTH:<random number>2-4</random number>
+      
+endmaster:
+  display: '%group-color%Мастер Энда'
+  description: Двойной урон мобам в Энде.
+  applies-to: Меч, Булава
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - MACE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 3
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+    '2':
+      chance: 50
+      cooldown: 3
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+    '3':
+      chance: 75
+      cooldown: 3
+      conditions:
+        - '%player world% contains _END : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+hellmaster:
+  display: '%group-color%Мастер Ада'
+  description: Двойной урон мобам в Незере.
+  applies-to: Меч, Булава
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - MACE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 3
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+    '2':
+      chance: 50
+      cooldown: 3
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+    '3':
+      chance: 75
+      cooldown: 3
+      conditions:
+        - '%player world% contains NETHER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:80
+        
+telepathy:
+  display: '%group-color%Телепатия'
+  description: |-
+    Автоматически помещает блоки, 
+    сломанные с помощью инструментов,
+    в ваш инвентарь.
+  applies-to: Инструменты
+  type: MINING
+  group: SIMPLE
+  settings:
+    not-applyable-with:
+      - 'replanter'
+  applies:
+    - ALL_TOOLS
+  levels:
+    '1':
+      chance: 33
+      effects:
+        - TP_DROPS @Block
+    '2':
+      chance: 66
+      effects:
+        - TP_DROPS @Block
+    '3':
+      effects:
+        - TP_DROPS @Block
+killaura:
+  display: '%group-color%Киллаура'
+  description: |-
+    Шанс убить нескольких
+    мобов в радиусе 5 блоков
+  applies-to: Меч
+  group: ULTIMATE
+  type: ATTACK_MOB
+  settings:
+    showActionBar: true
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 20
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=5,target=mobs}
+        - KILL:1 @Aoe{radius=5,target=mobs}
+    '2':
+      chance: 30
+      cooldown: 20
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=5,target=mobs}
+        - KILL:1 @Aoe{radius=5,target=mobs}
+    '3':
+      chance: 45
+      cooldown: 20
+      effects:
+        - PARTICLE:SPELL_MOB:5:0 @Aoe{radius=5,target=mobs}
+        - KILL:1 @Aoe{radius=5,target=mobs}
+planter:
+  display: '%group-color%Фермер на все руки'
+  description: |-
+   Садит семена, картошку, 
+   морковку в области 3x3 
+   нажатием Shift + ПКМ.
+  applies-to: Мотыга
+  type: RIGHT_CLICK
+  group: UNIQUE 
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 2
+      effects:
+        - PLANT_SEEDS:1
+        - PLANT_SEEDS:1:POTATO
+        - PLANT_SEEDS:1:CARROT
+        - PLANT_SEEDS:1:BEETROOT
+    '2':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      cooldown: 1
+      effects:
+        - PLANT_SEEDS:1
+        - PLANT_SEEDS:1:POTATO
+        - PLANT_SEEDS:1:CARROT
+        - PLANT_SEEDS:1:BEETROOT
+    '3':
+      conditions:
+        - '%player is sneaking% = true : %allow%'
+      effects:
+        - PLANT_SEEDS:1
+        - PLANT_SEEDS:1:POTATO
+        - PLANT_SEEDS:1:CARROT
+        - PLANT_SEEDS:1:BEETROOT
+disarmor:
+  display: '%group-color%Обезвреживание'
+  description: |-
+    Шанс снять рандомную броню
+    с вашего противника
+  applies-to: Меч
+  type: ATTACK
+  settings:
+    showActionBar: true
+    disabled-worlds:
+      - "pvp"
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 160
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - ACTION_BAR:§r§6§lВЫ РАЗОРУЖЕНЫ @Victim
+    '2':
+      chance: 2
+      cooldown: 160
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - ACTION_BAR:§r§6§lВЫ РАЗОРУЖЕНЫ @Victim
+    '3':
+      chance: 3
+      cooldown: 160
+      effects:
+        - REMOVE_RANDOM_ARMOR @Victim
+        - ACTION_BAR:§r§6§lВЫ РАЗОРУЖЕНЫ @Victim
+replanter:
+  display: '%group-color%Реплантер'
+  description: |-
+   Восстанавливает посевы, 
+   когда вы их собираете.
+    &8[&c&l!&8] &7Не работает с Комбайн
+  applies-to: Мотыга
+  settings:
+    not-applyable-with:
+      - 'telepathy'
+  type: MINING
+  group: ELITE 
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      conditions:
+        - '%is crop% = false : %stop%'
+        - '%is fully grown% = false : %stop%'
+      effects:
+        - PLANT_SEEDS:0:%block drop type%
+impact:
+  display: '%group-color%Зеркальная Атака'
+  description: Шанс удвоить наносимый урон.
+  applies-to: Меч
+  type: SHOOT;SHOOT_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 30
+      effects:
+        - DOUBLE_DAMAGE @Victim
+    '2':
+      chance: 2
+      cooldown: 30
+      effects:
+        - DOUBLE_DAMAGE @Victim
+    '3':
+      chance: 3
+      cooldown: 30
+      effects:
+        - DOUBLE_DAMAGE @Victim
+twinge:
+  display: '%group-color%Кровавое Рассечение'
+  description: |-
+    Заставьте врага истекать кровью,
+    если атакуете его в ближнем бою.
+  applies-to: Меч, топор
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4Вы истикаете кровью! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4Вы истикаете кровью! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - MESSAGE:§4Вы истикаете кровью! @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+jellylegs:
+  display: '%group-color%Облачное Падение'
+  description: Шанс свести на нет урон от падения.
+  applies-to: Ботинки
+  type: FALL_DAMAGE
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 33
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 66
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 100
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+aquatic:
+  display: '%group-color%Подводное Дыхание'
+  description: Дает постоянное дыхание под водой.
+  applies-to: Шлем
+  type: EFFECT_STATIC
+  group: UNIQUE 
+  applies:
+    - ALL_HELMET
+    - PLAYER_HEAD
+  levels:
+    '1':
+      effects:
+        - POTION:WATER_BREATHING:0
+smelting:
+  display: '%group-color%Плавка'
+  description: |-
+    Шанс переплавить добытые блоки.
+    &8[&c&l!&8] &7Не работает с Шёлковым касанием
+  applies-to: Кирка, Лопата
+  type: MINING
+  group: FABLED 
+  applies:
+    - ALL_PICKAXE
+    - ALL_SHOVEL
+  levels:
+    '1':
+      chance: 33
+      settings:
+      conditions:
+        - '%block type% = nether_gold_ore : %stop%'
+      effects:
+        - SMELT
+    '2':
+      chance: 66
+      settings:
+      conditions:
+        - '%block type% = nether_gold_ore : %stop%'
+      effects:
+        - SMELT
+    '3':
+      chance: 100
+      settings:
+      conditions:
+        - '%block type% = nether_gold_ore : %stop%'
+      effects:
+        - SMELT
+experience:
+  display: '%group-color%Рудный Опыт'
+  description: |-
+   Возможность получать 
+   больше опыта из руд.
+  applies-to: Инструменты
+  type: MINING
+  group: SIMPLE 
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 2
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-10</random number> @Block
+    '2':
+      chance: 50
+      cooldown: 2
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-10</random number>
+    '3':
+      chance: 75
+      cooldown: 2
+      conditions:
+        - '%block type% contains ORE : %allow%'
+      effects:
+        - EXP:<random number>2-10</random number> @Block
+haste:
+  display: '%group-color%Быстрая Хватка'
+  description: |-
+    Позволяет быстрее 
+    размахивать инструментами.
+  applies-to: Инструменты
+  type: MINING
+  group: FABLED 
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      effects:
+        - POTION:FAST_DIGGING:0:40
+rebreather:
+  display: '%group-color%Второе Дыхание'
+  description: |-
+   Шанс набрать воздух, при добыче 
+   блоков под водой.
+  applies-to: Кирка
+  type: MINING
+  group: SIMPLE 
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      cooldown: 5
+      chance: 25
+      effects:
+        - AIR
+    '2':
+      cooldown: 5
+      chance: 50
+      effects:
+        - AIR
+    '3':
+      cooldown: 5
+      chance: 75
+      effects:
+        - AIR
+glowing:
+  display: '%group-color%Ночное Зрение'
+  description: Дает постоянное ночное зрение.
+  applies-to: Шлем
+  type: EFFECT_STATIC
+  group: ELITE 
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      effects:
+        - POTION:NIGHT_VISION:0
+forcefield:
+  display: '%group-color%Силовое Поле'
+  description: Шанс оттолкнуть противника.
+  applies-to: Меч
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - PULL_AWAY:2 @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - PULL_AWAY:2 @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - PULL_AWAY:2 @Victim
+famine:
+  display: '%group-color%Голодание'
+  description: |-
+    Возможность наложить на
+    противника эффект голода.
+  applies-to: Меч, Топор
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      effects:
+        - POTION:HUNGER:0:80 @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      effects:
+        - POTION:HUNGER:0:80 @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:HUNGER:0:80 @Victim
+reflect:
+  display: '%group-color%Отражение'
+  description: |-
+    Поглощает урон противника 
+    и отражает его обратно.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+        - DO_HARM:%damage% @Attacker
+        - CACTUS @Victim
+ward:
+  display: '%group-color%Поглощение'
+  description: Шанс поглотить вражеский урон.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - CANCEL_EVENT
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - CANCEL_EVENT
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - CANCEL_EVENT
+explosive:
+  display: '%group-color%Взрывные Стрелы'
+  description: Шанс того, что стрелы взорвутся.
+  applies-to: Лук, Арбалет
+  type: SHOOT;SHOOT_MOB
+  group: SIMPLE 
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 10
+      cooldown: 10
+      effects:
+        - TNT @Victim
+    '2':
+      chance: 15
+      cooldown: 10
+      effects:
+        - TNT @Victim
+    '3':
+      chance: 20
+      cooldown: 10
+      effects:
+        - TNT @Victim
+featherweight:
+  display: '%group-color%Легкий Вес'
+  description: |-
+    Шанс получить спешку, 
+    при атаке противника.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE 
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:FAST_DIGGING:2:80
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - POTION:FAST_DIGGING:2:80
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - POTION:FAST_DIGGING:2:80
+molten:
+  display: '%group-color%Испепеление'
+  description: Шанс поджечь нападающего.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - BURN:8 @Attacker
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - BURN:8 @Attacker
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - BURN:8 @Attacker
+ravenous:
+  display: '%group-color%Хищник'
+  description: Шанс восстановить голод во время боя.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE 
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+    '2':
+      chance: 15
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+    '3':
+      chance: 20
+      cooldown: 2
+      effects:
+        - ADD_FOOD:<random number>1-4</random number> @Attacker
+veinminer:
+  display: '%group-color%Добытчик Руд'
+  description: |-
+    Дает возможность добыть
+    целую жилу руды
+  applies-to: Кирка
+  group: ELITE 
+  type: MINING
+  applies:
+    - ALL_PICKAXE
+  levels:
+    '1':
+      chance: 33
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+    '2':
+      chance: 66
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+    '3':
+      settings:
+        whitelist:
+          - "COAL_ORE"
+          - "COPPER_ORE"
+          - "IRON_ORE"
+          - "GOLD_ORE"
+          - "LAPIS_ORE"
+          - "REDSTONE_ORE"
+          - "DIAMOND_ORE"
+          - "EMERALD_ORE"
+          - "NETHER_QUARTZ_ORE"
+          - "NETHER_GOLD_ORE"
+          - "ANCIENT_DEBRIS"
+          - "DEEPSLATE_COAL_ORE"
+          - "DEEPSLATE_COPPER_ORE"
+          - "DEEPSLATE_IRON_ORE"
+          - "DEEPSLATE_GOLD_ORE"
+          - "DEEPSLATE_LAPIS_ORE"
+          - "DEEPSLATE_REDSTONE_ORE"
+          - "DEEPSLATE_DIAMOND_ORE"
+          - "DEEPSLATE_EMERALD_ORE"
+      effects:
+        - BREAK_BLOCK @Veinmine
+explosivedemise:
+  display: '%group-color%Взрывная Компания'
+  description: |-
+   Призывает крипера в качестве 
+   охранников, когда вы близки к смерти
+  applies-to: Поножи
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - GUARD:CREEPER:8:1:@Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+enderslayer:
+  display: '%group-color%Убийца Энда'
+  description: |-
+   Увеличивает урон, наносимый 
+   эндерменам и эндер-дракону.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: SIMPLE 
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 20
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON
+        : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 30
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON
+        : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 40
+      cooldown: 2
+      conditions:
+        - '%mob type% = ENDERMAN or %mob type% = ENDER_DRAGON or %mob type% = ENDERDRAGON
+        : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+hook:
+  display: '%group-color%Рыбак'
+  description: Получайте больше опыта от рыбалки.
+  applies-to: Удочка
+  type: CATCH_FISH
+  group: UNIQUE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 8
+      effects:
+        - EXP:%exp%
+    '2':
+      chance: 50
+      cooldown: 8
+      effects:
+        - EXP:%exp%
+    '3':
+      chance: 75
+      cooldown: 8
+      effects:
+        - EXP:%exp%
+superhook:
+  display: '%group-color%Опытный рыбак'
+  description: |-
+    Получайте в 3 раза больше
+    опыта от рыбалки.
+  applies-to: Удочка
+  type: CATCH_FISH
+  group: ULTIMATE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 25
+      effects:
+        - EXP:<math>%exp% * 2</math>
+    '2':
+      chance: 50
+      effects:
+        - EXP:<math>%exp% * 2</math>
+    '3':
+      chance: 100
+      effects:
+        - EXP:<math>%exp% * 2</math>
+moneyfish:
+  display: '%group-color%Золотая удочка'
+  description: Получайте баланс от рыбалки.
+  applies-to: Удочка
+  type: CATCH_FISH
+  group: FABLED
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      effects:
+        - ADD_MONEY:<random number>15-30</random number>
+    '2':
+      effects:
+        - ADD_MONEY:<random number>30-50</random number>
+    '3':
+      effects:
+        - ADD_MONEY:<random number>50-150</random number>
+magnetfish:
+  display: '%group-color%Магнит'
+  description: |-
+    Шанс поймать ценные
+    предметы на рыбалке.
+  applies-to: Удочка
+  type: CATCH_FISH
+  group: LEGENDARY
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 35
+      cooldown: 6
+      effects:
+        - GIVE_ITEM:IRON_INGOT:1 <chance>20</chance>
+        - GIVE_ITEM:RAW_GOLD:1 <chance>15</chance>
+        - GIVE_ITEM:GOLD_INGOT:1 <chance>15</chance>
+        - GIVE_ITEM:NETHERITE_INGOT:1 <chance>1</chance>
+        - GIVE_ITEM:DIAMOND:1 <chance>5</chance>
+        - GIVE_ITEM:EMERALD:1 <chance>5</chance>
+        - GIVE_ITEM:TOTEM_OF_UNDYING:1 <chance>1</chance>
+        - GIVE_ITEM:SEA_LANTERN:1 <chance>15</chance>
+        - GIVE_ITEM:SPYGLASS:1 <chance>20</chance>
+        - GIVE_ITEM:NAME_TAG:1 <chance>20</chance>
+        - GIVE_ITEM:NETHERITE_SCRAP:1 <chance>3</chance>
+    '2':
+      chance: 55
+      cooldown: 6
+      effects:
+        - GIVE_ITEM:IRON_INGOT:1 <chance>20</chance>
+        - GIVE_ITEM:RAW_GOLD:1 <chance>15</chance>
+        - GIVE_ITEM:GOLD_INGOT:1 <chance>15</chance>
+        - GIVE_ITEM:NETHERITE_INGOT:1 <chance>1</chance>
+        - GIVE_ITEM:DIAMOND:1 <chance>5</chance>
+        - GIVE_ITEM:EMERALD:1 <chance>5</chance>
+        - GIVE_ITEM:TOTEM_OF_UNDYING:1 <chance>1</chance>
+        - GIVE_ITEM:SEA_LANTERN:1 <chance>15</chance>
+        - GIVE_ITEM:SPYGLASS:1 <chance>20</chance>
+        - GIVE_ITEM:NAME_TAG:1 <chance>20</chance>
+        - GIVE_ITEM:NETHERITE_SCRAP:1 <chance>3</chance>
+    '3':
+      chance: 90
+      cooldown: 6
+      effects:
+        - GIVE_ITEM:IRON_INGOT:1 <chance>20</chance>
+        - GIVE_ITEM:RAW_GOLD:1 <chance>15</chance>
+        - GIVE_ITEM:GOLD_INGOT:1 <chance>15</chance>
+        - GIVE_ITEM:NETHERITE_INGOT:1 <chance>1</chance>
+        - GIVE_ITEM:DIAMOND:1 <chance>5</chance>
+        - GIVE_ITEM:EMERALD:1 <chance>5</chance>
+        - GIVE_ITEM:TOTEM_OF_UNDYING:1 <chance>1</chance>
+        - GIVE_ITEM:SEA_LANTERN:1 <chance>15</chance>
+        - GIVE_ITEM:SPYGLASS:1 <chance>20</chance>
+        - GIVE_ITEM:NAME_TAG:1 <chance>20</chance>
+        - GIVE_ITEM:NETHERITE_SCRAP:1 <chance>3</chance>
+bait:
+  display: '%group-color%Наживка'
+  description: Шанс получить двойной дроп с рыбалки.
+  applies-to: Удочка
+  type: CATCH_FISH
+  group: UNIQUE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 20
+      effects:
+        - MORE_DROPS:1
+    '2':
+      chance: 18
+      cooldown: 15
+      effects:
+        - MORE_DROPS:1
+    '3':
+      chance: 20
+      cooldown: 10
+      effects:
+        - MORE_DROPS:1
+lucky:
+  display: '%group-color%Удачливый Рыбак'
+  description: |-
+    Шанс увеличить удачу
+    во время рыбалки.
+  applies-to: Удочка
+  type: RIGHT_CLICK
+  group: ELITE
+  applies:
+    - FISHING_ROD
+  levels:
+    '1':
+      chance: 75
+      cooldown: 6
+      effects:
+        - POTION:LUCK:2:200
+    '2':
+      chance: 85
+      cooldown: 6
+      effects:
+        - POTION:LUCK:2:200
+    '3':
+      chance: 100
+      cooldown: 6
+      effects:
+        - POTION:LUCK:2:200
+permafrost:
+  display: '%group-color%Кровавая Пауза'
+  description: |-
+    Шанс замедлить и
+    обескровить противников.
+  applies-to: Меч
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:40 @Victim
+        - WAIT:20
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:40 @Victim
+        - WAIT:20
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - POTION:SLOW:0:40 @Victim
+        - WAIT:20
+        - DO_HARM:3 @Victim
+        - BLOOD @Victim
+        - WAIT:20
+        - DO_HARM:2 @Victim
+        - BLOOD @Victim
+soulless:
+  display: '%group-color%Бездушный'
+  description: |-
+    Увеличивает урон, наносимый 
+    враждебным мобам.
+  applies-to: Лук, Арбалет, Трезубец
+  type: SHOOT_MOB
+  group: ELITE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 33
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 66
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 100
+      cooldown: 2
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+reaper:
+  display: '%group-color%Жнец'
+  description: |- 
+   Шанс дать вашему противнику
+   эффекты Увядания и Слепоты
+   во время нанесения урона.
+  applies-to: Топор
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:40 @Victim
+        - POTION:BLINDNESS:0:40 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:40 @Victim
+        - POTION:BLINDNESS:0:40 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:40 @Victim
+        - POTION:BLINDNESS:0:40 @Victim
+netherslayer:
+  display: '%group-color%Укротитель Ада'
+  description: Увеличивает урон, наносимый адским мобам.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE
+        or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 30
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE
+        or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 45
+      cooldown: 2
+      conditions:
+        - '%mob type% = BLAZE or %mob type% = ZOMBIE_PIGMAN or %mob type% = PIG_ZOMBIE
+        or %mob type% = GHAST : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+blind:
+  display: '%group-color%Слепота'
+  description: Шанс вызвать слепоту при атаке.
+  applies-to: Меч
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:BLINDNESS:0:80 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:BLINDNESS:0:80 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:BLINDNESS:0:80 @Victim
+allure:
+  display: '%group-color%Притяжение'
+  description: Атака притягивает мобов к вам.
+  applies-to: Меч
+  type: ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 30
+      effects:
+        - PULL_CLOSER:1 @Victim
+    '2':
+      chance: 60
+      effects:
+        - PULL_CLOSER:1 @Victim
+    '3':
+      chance: 100
+      effects:
+        - PULL_CLOSER:1 @Victim
+frozen:
+  display: '%group-color%Заморозка'
+  description: |-
+    Может вызвать медлительность 
+    у нападающего, при защите.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:50 @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:50 @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:SLOW:0:50 @Attacker
+paralyze:
+  display: '%group-color%Паралич'
+  description: |-
+    Дает эффект молнии, шанс 
+    на медлительность и
+    медленное раскачивание.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: FABLED
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:60 @Victim
+        - POTION:SLOW_DIGGING:0:60 @Victim
+    '2':
+      chance: 4
+      cooldown: 5
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:60 @Victim
+        - POTION:SLOW_DIGGING:0:60 @Victim
+    '3':
+      chance: 5
+      cooldown: 5
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:60 @Victim
+        - POTION:SLOW_DIGGING:0:60 @Victim
+    '4':
+      chance: 9
+      cooldown: 5
+      effects:
+        - LIGHTNING @Victim
+        - EXTINGUISH @Victim
+        - POTION:SLOW:0:60 @Victim
+        - POTION:SLOW_DIGGING:0:60 @Victim
+poison:
+  display: '%group-color%Яд'
+  description: Шанс наложить эффекта яда.
+  applies-to: Оружие
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:POISON:1:100 @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - POTION:POISON:1:100 @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - POTION:POISON:1:100 @Victim
+poisoned:
+  display: '%group-color%Отравление'
+  description: Шанс дать отравление нападающему.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB;DEFENSE_PROJECTILE
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:POISON:0:60 @Attacker
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - POTION:POISON:0:60 @Attacker
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - POTION:POISON:0:60 @Attacker
+reforged:
+  display: '%group-color%Перековка'
+  description: |-
+    Защищает оружие и инструменты
+    на прочность, предметы будут
+    дольше ломаться.
+  applies-to: Оружие и инструменты
+  type: ATTACK_MOB;MINING
+  group: ELITE
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_TOOLS
+  levels:
+    '1':
+      chance: 25
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '2':
+      chance: 50
+      effects:
+        - ADD_DURABILITY_ITEM:1
+    '3':
+      chance: 75
+      effects:
+        - ADD_DURABILITY_ITEM:1
+springs:
+  display: '%group-color%Пружина'
+  description: Дает эффект прыгучести.
+  applies-to: Ботинки
+  type: EFFECT_STATIC
+  group: ELITE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - POTION:JUMP:0:15
+    '2':
+      effects:
+        - POTION:JUMP:1:15
+    '3':
+      effects:
+        - POTION:JUMP:2:15
+undeadruse:
+  display: '%group-color%Уловка Нежити'
+  description: |-
+    При попадании в цель, у вас есть
+    шанс породить зомби, чтобы отвлечь
+    и дезориентировать противника.
+  applies-to: Ботинки
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 1
+      cooldown: 30
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '2':
+      chance: 2
+      cooldown: 30
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+    '3':
+      chance: 3
+      cooldown: 30
+      effects:
+        - GUARD:ZOMBIE:8:2:@Victim
+voodoo:
+  display: '%group-color%Вуду'
+  description: Дает шанс справиться со слабостью.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      effects:
+        - POTION:WEAKNESS:0:60 @Attacker
+    '2':
+      chance: 2
+      cooldown: 15
+      effects:
+        - POTION:WEAKNESS:0:60 @Attacker
+    '3':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:WEAKNESS:0:60 @Attacker
+wither:
+  display: '%group-color%Визер'
+  description: |-
+    Шанс дать вашему противнику
+    эффект Увядания во время
+    защиты от ударов.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - POTION:WITHER:0:60 @Attacker
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - POTION:WITHER:0:60 @Attacker
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - POTION:WITHER:0:60 @Attacker
+perish:
+  display: '%group-color%Погибель'
+  description: Возможность дать эффект увядания.
+  applies-to: Лук, Арбалет, Трезубец
+  type: SHOOT;SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - TRIDENT
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:WITHER:0:60 @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - POTION:WITHER:0:60 @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - POTION:WITHER:0:60 @Victim
+smokebomb:
+  display: '%group-color%Смокер'
+  description: |-
+    Когда вы будете близки к смерти,
+    появится дымовая завеса, чтобы
+    отвлечь врагов.
+  applies-to: Шлем
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      chance: 10
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '2':
+      chance: 20
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+    '3':
+      chance: 30
+      cooldown: 2
+      conditions:
+        - '%victim health% > 4 : %stop%'
+      effects:
+        - PARTICLE:CLOUD:200:3 @Victim
+        - POTION:BLINDNESS:0:60 @Attacker
+infernal:
+  display: '%group-color%Инферно'
+  description: Взрывной эффект огня.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - PARTICLE:BURN:2:40
+        - BURN:2 @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - PARTICLE:BURN:2:40
+        - BURN:4 @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - PARTICLE:BURN:2:40
+        - BURN:6 @Victim
+extinguish:
+  display: '%group-color%Огнетушитель'
+  description: |-
+    Шанс потушить себя, когда вы горите.
+    &8[&c&l!&8] &7Не работает с Обсидиановая оболочка
+  applies-to: Поножи
+  type: DEFENSE;DEFENSE_MOB;FIRE
+  group: SIMPLE
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 50
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+    '2':
+      chance: 75
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+    '3':
+      chance: 100
+      effects:
+        - WAIT:1
+        - EXTINGUISH @Victim
+shockwave:
+  display: '%group-color%Ударная Волна'
+  description: |-
+    Шанс оттолкнуть нападающего,
+    когда у вас мало здоровья.
+  applies-to: Нагрудник
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 10
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:2.0 @Attacker
+    '2':
+      chance: 2
+      cooldown: 10
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:2.0 @Attacker
+    '3':
+      chance: 3
+      cooldown: 10
+      conditions:
+        - '%victim health% > 5 : %stop%'
+      effects:
+        - PULL_AWAY:2.0 @Attacker
+vampire:
+  display: '%group-color%Вампиризм'
+  description: |-
+    Шанс исцелить вас через
+    несколько секунд после удара.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>2-3</random number>
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>2-3</random number>
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - WAIT:40
+        - ADD_HEALTH:<random number>2-3</random number>
+greatsword:
+  display: '%group-color%Великий Мечник'
+  description: |-
+    Умножает урон, наносимый игрокам, 
+    которые держат в руках лук
+    в момент нанесения удара.
+  applies-to: Меч
+  type: ATTACK
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '2':
+      chance: 6
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '3':
+      chance: 9
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+bowmaster:
+  display: '%group-color%Мастер Лука'
+  description: |-
+    Умножает урон, наносимый 
+    игрокам, которые используют
+    меч в момент попадания.
+  applies-to: Лук
+  type: SHOOT
+  group: ELITE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '2':
+      chance: 6
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+    '3':
+      chance: 9
+      cooldown: 15
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>85-165</random number> @Attacker
+hardened:
+  display: '%group-color%Закаленный'
+  description: |-
+    Шанс восстановить прочность брони,
+    при получении урона от противника.
+  applies-to: Броня
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:30
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:30
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:30
+rocketescape:
+  display: '%group-color%Ракетный запуск'
+  description: |-
+    Взлетайте в воздух при 
+    низком уровне хп.
+  applies-to: Ботинки
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 25
+      cooldown: 5
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:25 @Victim
+    '2':
+      chance: 50
+      cooldown: 5
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:25 @Victim
+    '3':
+      chance: 75
+      cooldown: 5
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - BOOST:UP:25 @Victim
+trickster:
+  display: '%group-color%Фокусник'
+  description: |-
+    При попадании, у вас есть
+    шанс телепортироваться прямо
+    за спину противника.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 4
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '2':
+      chance: 6
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '3':
+      chance: 8
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '4':
+      chance: 10
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '5':
+      chance: 15
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '6':
+      chance: 20
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '7':
+      chance: 25
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+    '8':
+      chance: 30
+      cooldown: 5
+      effects:
+        - TELEPORT_BEHIND @Victim
+timber:
+  display: '%group-color%Дровосек'
+  description: |-
+    Шанс сломать все дерево
+    одним ударом.
+  applies-to: Топор
+  group: FABLED
+  type: MINING
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '2':
+      chance: 20
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '3':
+      chance: 30
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '4':
+      chance: 40
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '5':
+      chance: 50
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '6':
+      chance: 60
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '7':
+      chance: 70
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '8':
+      chance: 80
+      effects:
+        - BREAK_TREE:120:120 @Block
+    '9':
+      chance: 100
+      effects:
+        - BREAK_TREE:120:120 @Block
+cleave:
+  display: '%group-color%Сфера Охвата'
+  description: |-
+    Наносит урон в радиусе.
+  applies-to: Топор, Меч
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=3,target=damageable}
+    '2':
+      chance: 2
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=3,target=damageable}
+    '3':
+      chance: 3
+      effects:
+        - DO_HARM:<random number>1-3</random number> @Aoe{radius=3,target=damageable}
+angelic:
+  display: '%group-color%Ангел'
+  description: |-
+    Исцеляет при повреждении брони,
+    на которое наложено зачарование.
+  applies-to: Нагрудник
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - ADD_HEALTH:<random number>1-3</random number> @Victim
+curse:
+  display: '%group-color%Проклятие'
+  description: |-
+    Шанс вызвать у противника 
+    усталость на 5 секунд.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 10
+      cooldown: 20
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Attacker
+    '2':
+      chance: 15
+      cooldown: 20
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Attacker
+    '3':
+      chance: 20
+      cooldown: 20
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Attacker
+diminish:
+  display: '%group-color%Уменьшение'
+  description: |-
+    Шанс вызвать у противника 
+    усталость на 5 секунд.
+  applies-to: Топор
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:SLOW_DIGGING:0:5 @Victim
+exalted:
+  display: '%group-color%Избавление'
+  description: |-
+    Шанс снять плохие
+    эффекты зелья c себя.
+  applies-to: Меч
+  type: ATTACK
+  group: UNIQUE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+    '2':
+      chance: 50
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+    '3':
+      chance: 75
+      cooldown: 8
+      effects:
+        - CURE:SLOW @Attacker
+        - CURE:CONFUSION @Attacker
+        - CURE:BLINDNESS @Attacker
+        - CURE:POISON @Attacker
+        - CURE:WITHER @Attacker
+        - CURE:HUNGER @Attacker
+        - CURE:WEAKNESS @Attacker
+        - CURE:SLOW_DIGGING @Attacker
+ragdoll:
+  display: '%group-color%Рэгдолл'
+  description: |-
+    Шанс быть отброшенным
+    назад, при получении удара.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 10
+      effects:
+        - PULL_AWAY:0.2 @Victim
+    '2':
+      chance: 6
+      cooldown: 10
+      effects:
+        - PULL_AWAY:0.2 @Victim
+    '3':
+      chance: 9
+      cooldown: 10
+      effects:
+        - PULL_AWAY:0.2 @Victim
+block:
+  display: '%group-color%Блокировка'
+  description: |-
+    Шанс отменить атаку
+    и нанести урон в ответ.
+  applies-to: Меч, Топор
+  type: DEFENSE;DEFENSE_MOB
+  group: FABLED
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:50 @Victim
+        - DO_HARM:<random number>1-4</random number> @Attacker
+trench:
+  display: '%group-color%Траншея'
+  description: Шанс выкопать 3х3 блока.
+  applies-to: Кирка, Лопата
+  type: MINING
+  group: FABLED
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+  levels:
+    '1':
+      chance: 15
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '2':
+      chance: 18
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '3':
+      chance: 20
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '4':
+      chance: 22
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '5':
+      chance: 24
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '6':
+      chance: 40
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '7':
+      chance: 60
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '8':
+      chance: 70
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+    '9':
+      chance: 100
+      effects:
+        - BREAK_BLOCK @Trench{r=3}
+harvest:
+  display: '%group-color%Комбайн'
+  description: |-
+    Возможность собрать урожай
+    на участке 3х3.
+  applies-to: Мотыга
+  type: MINING
+  group: FABLED
+  applies:
+    - ALL_HOE
+  levels:
+    '1':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 13
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '2':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 26
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '3':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 36
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '4':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 49
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '5':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 59
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '6':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 72
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '7':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 85
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '8':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 90
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+    '9':
+      settings:
+        whitelist:
+          - CROPS
+          - WHEAT
+          - CARROT
+          - CARROTS
+          - POTATO
+          - POTATOES
+          - BEETROOT
+          - BEETROOTS
+          - COCOA
+          - NETHER_WART
+          - NETHER_WARTS
+          - TORCHFLOWER
+          - PITCHER_CROP
+      chance: 100
+      effects:
+        - BREAK_BLOCK @Trench{r=3,it=true}
+
+dodge:
+  display: '%group-color%Парирование'
+  description: |-
+    Шанс увернуться от противника
+  applies-to: Броня
+  type: DEFENSE
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%victim is sneaking% = true : %chance%+7'
+      effects:
+        - CANCEL_EVENT
+        - PLAY_SOUND:ENTITY_BAT_TAKEOFF:0.7 @Victim
+turmoil:
+  display: '%group-color%Суматоха'
+  description: |-
+    Шанс предотвратить
+    появление защитников.
+  applies-to: Броня
+  type: DEFENSE
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 20
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+    '2':
+      chance: 40
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+    '3':
+      chance: 60
+      cooldown: 8
+      effects:
+        - DISABLE_ACTIVATION:guardians:4
+        - DISABLE_ACTIVATION:spirits:4
+        - DISABLE_ACTIVATION:explosivedemise:4
+        - DISABLE_ACTIVATION:undeadruse:4
+guardians:
+  display: '%group-color%Охрана'
+  description: |-
+    Возможность породить железных големов, 
+    которые будут помогать вам.
+  applies-to: Поножи
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 1
+      cooldown: 160
+      effects:
+        - GUARD:IRON_GOLEM:8:2 @Victim
+    '2':
+      chance: 2
+      cooldown: 160
+      effects:
+        - GUARD:IRON_GOLEM:8:2 @Victim
+    '3':
+      chance: 3
+      cooldown: 160
+      effects:
+        - GUARD:IRON_GOLEM:8:2 @Victim
+iceaspect:
+  display: '%group-color%Аспект льда'
+  description: |-
+    Шанс наложить эффект 
+    замедление на врага.
+  applies-to: Меч
+  type: ATTACK;ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:SLOW:1:100 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:SLOW:1:100 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:SLOW:1:100 @Victim
+momentum:
+  display: '%group-color%Моментум'
+  description: |-
+    Шанс получить прибавку к скорости,
+    с помощью фейерверков.
+  applies-to: Элитры
+  type: RIGHT_CLICK
+  group: LEGENDARY
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 33
+      cooldown: 3
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:2:60
+    '2':
+      chance: 66
+      cooldown: 3
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:2:60
+    '3':
+      chance: 100
+      cooldown: 3
+      conditions:
+        - '%player is holding% = FIREWORK_ROCKET : %allow%'
+      effects:
+        - POTION:SPEED:2:60
+reinforced:
+  display: '%group-color%Усиление'
+  description: Уменьшает наносимый вам урон.
+  applies-to: Элитры
+  type: DEFENSE;DEFENSE_MOB;DEFENSE_PROJECTILE
+  group: LEGENDARY
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 15
+      effects:
+        - DECREASE_DAMAGE:35
+    '2':
+      chance: 30
+      effects:
+        - DECREASE_DAMAGE:35
+    '3':
+      chance: 45
+      effects:
+        - DECREASE_DAMAGE:35
+restore:
+  display: '%group-color%Восстановление'
+  description: |-
+    При поломке, предмет имеет
+    шанс потерять это зачарование
+    и восстановить половину
+    своей прочности.
+  applies-to: Инструменты
+  type: ITEM_BREAK
+  group: LEGENDARY
+  applies:
+    - ALL_PICKAXE
+    - ALL_SPADE
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 50
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>-1 * (%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+    '2':
+      chance: 75
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>-1 * (%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+    '3':
+      chance: 100
+      effects:
+        - ADD_DURABILITY_CURRENT_ITEM:<round><math>-1 * (%maximum durability%/2)</math></round>
+        - REMOVE_ENCHANT:restore
+        - PLAY_SOUND:ITEM_TOTEM_USE
+implants:
+  display: '%group-color%Импланты'
+  description: |-
+    Шанс восстановить еду
+    каждые несколько секунд.
+  applies-to: Шлем
+  type: REPEATING
+  group: ULTIMATE
+  applies:
+    - ALL_HELMET
+    - PLAYER_HEAD
+  levels:
+    '1':
+      chance: 25
+      time: 20
+      effects:
+        - ADD_FOOD:1:40
+    '2':
+      chance: 50
+      time: 20
+      effects:
+        - ADD_FOOD:1:40
+    '3':
+      chance: 75
+      time: 20
+      effects:
+        - ADD_FOOD:1:40
+obsidianshield:
+  display: '%group-color%Обсидиановая оболочка'
+  description: |-
+    Обеспечивает постоянную 
+    огнестойкость.
+    &c! &7Не работает с Огнетушитель &c!
+  applies-to: Броня
+  type: EFFECT_STATIC
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      effects:
+        - POTION:FIRE_RESISTANCE:0:15
+archer:
+  display: '%group-color%Лучник'
+  description: Увеличивает урон, наносимый луком.
+  applies-to: Лук
+  type: SHOOT;SHOOT_MOB
+  group: ULTIMATE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+marksman:
+  display: '%group-color%Снайпер'
+  description: |-
+    Увеличивает урон,
+    наносимый арбалетом.
+  applies-to: Арбалет
+  type: SHOOT;SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = CROSSBOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+poseidon:
+  display: '%group-color%Бог Морей'
+  description: |-
+    Увеличивает урон,
+    наносимый трезубцом.
+  applies-to: Трезубец
+  type: SHOOT;SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 30
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '2':
+      chance: 60
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+    '3':
+      chance: 80
+      cooldown: 3
+      conditions:
+        - '%item type% = TRIDENT : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-150</random number> @Victim
+safeguard:
+  display: '%group-color%Безопасность'
+  description: |-
+    Шанс получить сопротивление
+    урону при защите.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:60 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:60 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:DAMAGE_RESISTANCE:2:60 @Victim
+disappear:
+  display: '%group-color%Исчезновение'
+  description: |-
+    Шанс стать невидимым, когда
+    у вас низкий уровень здоровья.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: SIMPLE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 5
+      cooldown: 50
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:100 @Victim
+    '2':
+      chance: 10
+      cooldown: 50
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:100 @Victim
+    '3':
+      chance: 15
+      cooldown: 50
+      conditions:
+        - '%victim health% > 6 : %stop%'
+      effects:
+        - POTION:INVISIBILITY:2:100 @Victim
+confuse:
+  display: '%group-color%Рвота'
+  description: Шанс вызвать эффект тошноты.
+  applies-to: Меч
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      effects:
+        - POTION:CONFUSION:0:80 @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      effects:
+        - POTION:CONFUSION:0:80 @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      effects:
+        - POTION:CONFUSION:0:80 @Victim
+disintegrate:
+  display: '%group-color%Дезинтеграция'
+  description: |-
+    Шанс нанести дополнительный
+    урон по прочности всей
+    вражеской броне.
+  applies-to: Меч
+  type: ATTACK
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+shatter:
+  display: '%group-color%Дробление'
+  description: |-
+    Шанс нанести дополнительный урон
+    прочности всей броне противника.
+  applies-to: Топор
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - ADD_DURABILITY_ARMOR:-1 @Victim
+heavy:
+  display: '%group-color%На массе'
+  description: |-
+    Снижает урон от вражеского
+    лука на 2% за уровень.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_PROJECTILE
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% = BOW : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+devour:
+  display: '%group-color%Пожирание'
+  description: Шанс восстановить еду, при убийстве мобов.
+  applies-to: Оружие
+  type: KILL_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 15
+      effects:
+        - ADD_FOOD:1
+    '2':
+      chance: 30
+      effects:
+        - ADD_FOOD:1
+    '3':
+      chance: 50
+      effects:
+        - ADD_FOOD:1
+hellfire:
+  display: '%group-color%Катон'
+  description: |-
+    Стрелы превращаются в
+    огненные снаряды
+  applies-to: Лук
+  type: SHOOT;SHOOT_MOB
+  group: SIMPLE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 10
+      cooldown: 10
+      effects:
+        - FIREBALL @Victim
+    '2':
+      chance: 15
+      cooldown: 10
+      effects:
+        - FIREBALL @Victim
+    '3':
+      chance: 20
+      cooldown: 10
+      effects:
+        - FIREBALL @Victim
+longbow:
+  display: '%group-color%Лонгбоу'
+  description: |-
+    Значительно увеличивает урон,
+    наносимый вражеским игрокам,
+    у которых в руках лук.
+  applies-to: Лук
+  type: SHOOT
+  group: SIMPLE
+  applies:
+    - BOW
+    - CROSSBOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 8
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-100</random number> @Attacker
+    '2':
+      chance: 6
+      cooldown: 8
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-100</random number> @Attacker
+    '3':
+      chance: 9
+      cooldown: 8
+      conditions:
+        - '%victim is holding% = BOW : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>50-100</random number> @Attacker
+tank:
+  display: '%group-color%Танк'
+  description: |-
+    Шанс уменьшить урон от вражеских
+    топоров на 2% за уровень.
+  applies-to: Шлем
+  type: DEFENSE;DEFENSE_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_HELMET
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:2 @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - DECREASE_DAMAGE:6 @Victim
+swordsman:
+  display: '%group-color%Мечник'
+  description: |-
+   Шанс уменьшить входящий урон,
+   от меча противника.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%victim is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>12-15</random number> @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>12-15</random number> @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:<random number>12-15</random number> @Victim
+critical:
+  display: '%group-color%Крит'
+  description: |-
+    Увеличение урона, наносимого 
+    при критическом ударе.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB;ATTACK
+  group: FABLED
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:15
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:15
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%is critical% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:15
+rebound:
+  display: '%group-color%Отскок'
+  description: |-
+    Восстановливает здоровье
+    после убийства.
+  applies-to: Меч, Топор
+  type: KILL_PLAYER;KILL_MOB
+  group: ELITE
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 15
+      cooldown: 20
+      effects:
+        - ADD_HEALTH:3 @Attacker
+    '2':
+      chance: 30
+      cooldown: 20
+      effects:
+        - ADD_HEALTH:3 @Attacker
+    '3':
+      chance: 50
+      cooldown: 20
+      effects:
+        - ADD_HEALTH:3 @Attacker
+thunderlord:
+  display: '%group-color%Гнев Зевса'
+  description: |-
+    Поражает монстров молнией
+    каждые 3 удара подряд.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_AXE
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 33
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+    '2':
+      chance: 66
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+    '3':
+      chance: 100
+      cooldown: 2
+      conditions:
+        - '%attacker combo% > 2 : %allow%'
+      effects:
+        - LIGHTNING @Victim
+        - RESET_COMBO @Attacker
+creeperarmor:
+  display: '%group-color%Взрывная Защита'
+  description: |-
+    Шанс получить иммунитет к 
+    взрывным повреждениям, на
+    более высоких уровнях
+    есть шанс исцелиться.
+  applies-to: Броня
+  type: EXPLOSION
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 5
+      cooldown: 15
+      effects:
+        - CANCEL_EVENT
+        - ADD_HEALTH:<random number>1-2</random number>
+spirits:
+  display: '%group-color%Духи'
+  description: Шанс заспавнить блейза при обороне.
+  applies-to: Поножи
+  type: DEFENSE
+  group: ULTIMATE
+  applies:
+    - ALL_LEGGINGS
+  levels:
+    '1':
+      chance: 1
+      cooldown: 30
+      effects:
+        - GUARD:BLAZE:8:3:@Victim
+    '2':
+      chance: 2
+      cooldown: 30
+      effects:
+        - GUARD:BLAZE:8:3:@Victim
+    '3':
+      chance: 3
+      cooldown: 30
+      effects:
+        - GUARD:BLAZE:8:3:@Victim
+bleed:
+  display: '%group-color%Кровосток'
+  description: |-
+    Заставьте противника
+    истекать кровью
+  applies-to: Топор
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE 
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 3
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '2':
+      chance: 6
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+    '3':
+      chance: 9
+      effects:
+        - POTION:SLOW:0:100 @Victim
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+        - WAIT:20
+        - DO_HARM:<random number>1-3</random number> @Victim
+lavawalker:
+  display: '%group-color%Лавоходы'
+  description: Дает возможность ходить по лаве.
+  applies-to: Ботинки
+  type: EFFECT_STATIC
+  group: FABLED
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      effects:
+        - LAVA_WALKER
+aqua:
+  display: '%group-color%Аква'
+  description: |-
+    Дает возможность нанести
+    двойной урон под водой.
+  applies-to: Ботинки
+  type: ATTACK;ATTACK_MOB
+  group: UNIQUE
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 10
+      cooldown: 3
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+    '2':
+      chance: 15
+      cooldown: 3
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+    '3':
+      chance: 20
+      cooldown: 3
+      conditions:
+        - '%is under water% = TRUE : %allow%'
+      effects:
+        - DOUBLE_DAMAGE
+judgement:
+  display: '%group-color%Суждение'
+  description: |-
+    Шанс отравить противника и
+    получить регенерацию.
+  applies-to: Элитры
+  type: DEFENSE;DEFENSE_MOB
+  group: ELITE
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+divert:
+  display: '%group-color%Отвлечение'
+  description: |-
+    Шанс отравить противника
+    и получить регенерацию.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:POISON:0:100 @Attacker
+        - POTION:REGENERATION:0:100 @Victim
+unholy:
+  display: '%group-color%Грешник'
+  description: |-
+    Защита с помощью эффектов
+    слабости и увядания.
+  applies-to: Броня
+  type: DEFENSE
+  group: ULTIMATE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:7 @Attacker
+        - POTION:WEAKNESS:0:9 @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:7 @Attacker
+        - POTION:WEAKNESS:0:9 @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - POTION:WITHER:0:7 @Attacker
+        - POTION:WEAKNESS:0:9 @Attacker
+chaos:
+  display: '%group-color%Хаос'
+  description: |-
+   Дает возможность нанести
+   эффекты слабости и увядания.
+  applies-to: Трезубец
+  type: SHOOT;SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 3
+      cooldown: 5
+      effects:
+        - POTION:WITHER:0:12 @Victim
+        - POTION:WEAKNESS:0:15 @Victim
+    '2':
+      chance: 6
+      cooldown: 5
+      effects:
+        - POTION:WITHER:0:12 @Victim
+        - POTION:WEAKNESS:0:15 @Victim
+    '3':
+      chance: 9
+      cooldown: 5
+      effects:
+        - POTION:WITHER:0:12 @Victim
+        - POTION:WEAKNESS:0:15 @Victim
+        - POTION:WEAKNESS:0:15 @Victim
+convulse:
+  display: '%group-color%Конвульсия'
+  description: |-
+    Шанс подбросить ваших
+    атакующих в воздух.
+  applies-to: Ботинки
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_BOOTS
+  levels:
+    '1':
+      chance: 2
+      cooldown: 10
+      effects:
+        - BOOST:UP:6 @Attacker
+    '2':
+      chance: 4
+      cooldown: 10
+      effects:
+        - BOOST:UP:6 @Attacker
+    '3':
+      chance: 6
+      cooldown: 10
+      effects:
+        - BOOST:UP:6 @Attacker
+chunky:
+  display: '%group-color%Жирдяй'
+  description: Шанс получить меньше урона.
+  applies-to: Нагрудник
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:40 @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:40 @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - NEGATE_DAMAGE:40 @Victim
+barbarian:
+  display: '%group-color%Барбариан'
+  description: |-
+    Шанс нанести больше урона
+    топором, если атакующий с
+    таким же оружием как у вас.
+  applies-to: Топор
+  type: ATTACK;ATTACK_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+    '2':
+      chance: 2
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+    '3':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%attacker is holding% contains AXE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>25-100</random number> @Victim
+lucid:
+  display: '%group-color%Люцид'
+  description: |-
+    Шанс вылечить слепоту и получить
+    ночное зрение при получении урона.
+  applies-to: Броня
+  type: DEFENSE;DEFENSE_MOB
+  group: UNIQUE
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:60 @Victim
+    '2':
+      chance: 6
+      cooldown: 15
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:60 @Victim
+    '3':
+      chance: 9
+      cooldown: 15
+      effects:
+        - CURE:BLINDNESS @Victim
+        - POTION:NIGHT_VISION:0:60 @Victim
+doublestrike:
+  display: '%group-color%Двойное Поражение'
+  description: Шанс нанести двойной удар.
+  applies-to: Меч
+  type: ATTACK;ATTACK_MOB
+  settings:
+    showActionBar: true
+  group: FABLED
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - DO_HARM:%damage% @Victim
+        - DO_HARM:12 @Victim
+        - BLOOD @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - DO_HARM:%damage% @Victim
+        - DO_HARM:12 @Victim
+        - BLOOD @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - DO_HARM:%damage% @Victim
+        - DO_HARM:12 @Victim
+        - BLOOD @Victim
+inquisitive:
+  display: '%group-color%Святая Инквизиция'
+  description: |-
+    Шанс увеличить количество 
+    опыта, выпадающих из мобов.
+  applies-to: Меч
+  type: KILL_MOB
+  group: ELITE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 25
+      cooldown: 5
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+    '2':
+      chance: 50
+      cooldown: 5
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+    '3':
+      chance: 75
+      cooldown: 5
+      effects:
+        - EXP:<math>%exp% * (1.0 + 0.25 * %level%)</math> @Victim
+lifesteal:
+  display: '%group-color%Пожиратель Жизни'
+  description: |-
+    Шанс украсть здоровье противника
+    или моба при атаке.
+  applies-to: Меч, Топор
+  type: ATTACK;ATTACK_MOB
+  group: FABLED
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+    '4':
+      chance: 4
+      cooldown: 40
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+    '5':
+      chance: 5
+      cooldown: 40
+      effects:
+        - STEAL_HEALTH:<random number>1-4</random number> @Attacker
+armored:
+  display: '%group-color%Бронированный'
+  description: |-
+    Снижает урон от вражеских
+    мечей на 2% за уровень.
+  applies-to: Броня
+  type: DEFENSE
+  group: LEGENDARY
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Attacker
+    '2':
+      chance: 2
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Attacker
+    '3':
+      chance: 3
+      cooldown: 40
+      conditions:
+        - '%attacker is holding% contains SWORD : %allow%'
+      effects:
+        - DECREASE_DAMAGE:4 @Attacker
+unbreakable:
+  display: '%group-color%Нерушимость'
+  description: |-
+    Инструменты с этим заклинанием 
+    становятся несокрушимыми.
+  applies-to: Инструменты
+  type: MINING;ATTACK;ATTACK_MOB
+  group: FABLED
+  applies:
+    - ALL_TOOLS
+  levels:
+    '1':
+      effects:
+        - WAIT:1
+        - REPAIR
+striker:
+  display: '%group-color%Стрелопад'
+  description: Осыпает мобов стрелами.
+  applies-to: Лук
+  type: SHOOT;SHOOT_MOB
+  group: SIMPLE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 10
+      effects:
+        - SPAWN_ARROWS @Victim
+    '2':
+      chance: 6
+      cooldown: 10
+      effects:
+        - SPAWN_ARROWS @Victim
+    '3':
+      chance: 10
+      cooldown: 10
+      effects:
+        - SPAWN_ARROWS @Attacker
+sniper:
+  display: '%group-color%Хедшот'
+  description: |-
+    Выстрелы в голову из лука
+    наносят двойной урон.
+  applies-to: Лук
+  type: SHOOT;SHOOT_MOB
+  group: UNIQUE
+  applies:
+    - BOW
+  levels:
+    '1':
+      chance: 3
+      cooldown: 15
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '2':
+      chance: 6
+      cooldown: 15
+      conditions:
+        - '%is headshot% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+    '3':
+      chance: 9
+      cooldown: 15
+      conditions:
+        - '%is headshot% = false : %stop%'
+      effects:
+        - INCREASE_DAMAGE:100 @Attacker
+soulbound:
+  display: '%group-color%Страховка'
+  description: |-
+    Возможность сохранить предмет
+    после смерти.
+  applies-to: Оружие, Инструменты, Луки
+  type: DEATH;PASSIVE_DEATH
+  group: FABLED
+  applies:
+    - ALL_TOOLS
+    - ALL_SWORD
+    - BOW
+    - CROSSBOW
+    - MACE
+  levels:
+    '1':
+      chance: 20
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+    '2':
+      chance: 40
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+    '3':
+      chance: 60
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+    '4':
+      chance: 80
+      cooldown: 300
+      effects:
+        - KEEP_ON_DEATH
+strife:
+  display: '%group-color%Страйк'
+  description: |-
+    Увеличивает урон от 
+    трезубца в ближнем бою.
+  applies-to: Трезубец
+  type: ATTACK;ATTACK_MOB
+  group: ELITE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 10
+      cooldown: 4
+      effects:
+        - INCREASE_DAMAGE:25
+    '2':
+      chance: 15
+      cooldown: 4
+      effects:
+        - INCREASE_DAMAGE:25
+    '3':
+      chance: 20
+      cooldown: 4
+      effects:
+        - INCREASE_DAMAGE:25
+spark:
+  display: '%group-color%Искра'
+  description: Поджигает противников.
+  applies-to: Трезубец
+  type: ATTACK;ATTACK_MOB;SHOOT;SHOOT_MOB
+  group: SIMPLE
+  applies:
+    - TRIDENT
+  levels:
+    '1':
+      chance: 15
+      cooldown: 4
+      effects:
+        - BURN:40 @Victim
+    '2':
+      chance: 20
+      cooldown: 4
+      effects:
+        - BURN:40 @Victim
+    '3':
+      chance: 30
+      cooldown: 4
+      effects:
+        - BURN:40 @Victim
+bluntforce:
+  display: '%group-color%Мега Удар'
+  description: Шанс нанести удар с большей силой.
+  applies-to: Топор
+  group: LEGENDARY
+  type: ATTACK
+  applies:
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      effects:
+        - DO_HARM:2 @Attacker
+    '2':
+      chance: 2
+      cooldown: 15
+      effects:
+        - DO_HARM:2 @Attacker
+    '3':
+      chance: 3
+      cooldown: 15
+      effects:
+        - DO_HARM:2 @Attacker
+suspend:
+  display: '%group-color%Остановка'
+  description: Шанс не откидывать игроков и мобов.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB;ATTACK
+  group: FABLED
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 20
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '2':
+      chance: 40
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '3':
+      chance: 60
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '4':
+      chance: 80
+      effects:
+        - STOP_KNOCKBACK @Victim
+    '5':
+      chance: 100
+      effects:
+        - STOP_KNOCKBACK @Victim
+slingshot:
+  display: '%group-color%Взлет'
+  description: |-
+    Поднимитесь в воздух, 
+    щелкнув правой кнопкой мыши.
+  applies-to: Элитры
+  type: RIGHT_CLICK
+  group: ELITE
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      cooldown: 20
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+        - '%players% > 0 : %stop%'
+      effects:
+        - BOOST:UP:12
+    '2':
+      cooldown: 10
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+        - '%players% > 0 : %stop%'
+      effects:
+        - BOOST:UP:12
+    '3':
+      cooldown: 5
+      conditions:
+        - '%is holding% contains FIREWORK : %stop%'
+        - '%players% > 0 : %stop%'
+      effects:
+        - BOOST:UP:12
+rush:
+  display: '%group-color%Ускорение'
+  description: |-
+    Шанс на увеличение скорости,
+    при взлете с элитрами.
+  applies-to: Элитры
+  type: ELYTRA_FLY
+  group: FABLED
+  applies:
+    - ELYTRA
+  levels:
+    '1':
+      chance: 15
+      cooldown: 5
+      effects:
+        - POTION:SPEED:2:60
+    '2':
+      chance: 25
+      cooldown: 5
+      effects:
+        - POTION:SPEED:2:60
+    '3':
+      chance: 40
+      cooldown: 5
+      effects:
+        - POTION:SPEED:2:60
+deranged:
+  display: '%group-color%Помешанный'
+  description: Ударьте молнией в ближайших игроков.
+  applies-to: Меч
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 6
+      cooldown: 10
+      effects:
+        - LIGHTNING @Aoe{radius=10,target=damageable}
+    '2':
+      chance: 8
+      cooldown: 10
+      effects:
+        - LIGHTNING @Aoe{radius=10,target=damageable}
+    '3':
+      chance: 10
+      cooldown: 10
+      effects:
+        - LIGHTNING @Aoe{radius=10,target=damageable}
+fire_shield:
+  display: '%group-color%Щит'
+  description: |-
+    При получении урона,
+    делает атакующего слабее.
+  applies-to: Нагрудник
+  type: DEFENSE;DEFENSE_MOB
+  group: LEGENDARY
+  applies:
+    - ALL_CHESTPLATE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - "POTION:DAMAGE_RESISTANCE:0:10 @Victim"
+        - "POTION:WEAKNESS:0:10 @Attacker"
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - "POTION:DAMAGE_RESISTANCE:0:15 @Victim"
+        - "POTION:WEAKNESS:0:15 @Attacker"
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - "POTION:DAMAGE_RESISTANCE:0:20 @Victim"
+        - "POTION:WEAKNESS:0:20 @Attacker"
+shadow_assassin:
+  display: '%group-color%Теневой Убийца'
+  description: |-
+    Шанс применения эффекта слепоты,
+    после серии критических ударов.
+  applies-to: Меч, Топор
+  type: ATTACK
+  group: LEGENDARY
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 30
+      conditions:
+        - "%is critical hit% = true : %continue%"
+      effects:
+        - "POTION:blindness:0:100 @Victim" 
+    '2':
+      chance: 2
+      cooldown: 30
+      conditions:
+        - "%is critical hit% = true : %continue%"
+      effects:
+        - "POTION:blindness:0:100 @Victim"
+    '3':
+      chance: 3
+      cooldown: 30
+      conditions:
+        - "%is critical hit% = true : %continue%"
+      effects:
+        - "POTION:blindness:0:100 @Victim"
+overload:
+  display: '%group-color%Перегрузка'
+  description: |-
+    Дает дополнительные
+    сердца здоровья.
+  applies-to: Доспехи
+  type: EFFECT_STATIC
+  group: FABLED
+  applies:
+    - ALL_ARMOR
+  levels:
+    '1':
+      effects:
+        - POTION:HEALTH_BOOST:0:15
+fuddle:
+  display: '%group-color%Мешанина'
+  description: Шанс перемешать хотбар противника
+  applies-to: Меч
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+  levels:
+    '1':
+      chance: 1
+      cooldown: 60
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+    '2':
+      chance: 2
+      cooldown: 60
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+    '3':
+      chance: 3
+      cooldown: 60
+      effects:
+        - SHUFFLE_HOTBAR @Victim
+beastslayer:
+  display: '%group-color%Зверобой'
+  description: |-
+    Увеличивает урон, наносимый
+    враждебным мобам.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 4
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 4
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      cooldown: 4
+      conditions:
+        - '%is hostile% = true : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+farcast:
+  display: '%group-color%Фаркаст'
+  description: |-
+    Шанс отбить атакующих в ближнем
+    бою на пару блоков, когда они
+    попадают по вам. Увеличение шанса
+    при низком уровне здоровья.
+  applies-to: Лук, Арбалет
+  type: SHOOT
+  group: ULTIMATE
+  applies:
+  - BOW
+  - CROSSBOW
+  levels:
+    '1':
+      chance: 1
+      cooldown: 15
+      conditions:
+      - '%victim is holding% contains SWORD or %victim is holding% contains AXE :
+        %allow%'
+      - '%victim health% < 6 : %chance%+5'
+      effects:
+      - PULL_AWAY:3.0 @Attacker
+    '2':
+      chance: 2
+      cooldown: 15
+      conditions:
+      - '%victim is holding% contains SWORD or %victim is holding% contains AXE :
+        %allow%'
+      - '%victim health% < 6 : %chance%+5'
+      effects:
+      - PULL_AWAY:3.0 @Attacker
+    '3':
+      chance: 3
+      cooldown: 15
+      conditions:
+      - '%victim is holding% contains SWORD or %victim is holding% contains AXE :
+        %allow%'
+      - '%victim health% < 6 : %chance%+5'
+      effects:
+      - PULL_AWAY:3.0 @Attacker
+hijack:
+  display: '%group-color%Угон'
+  description: |-
+    Шанс превратить призванных
+    вражеских стражей в ваших
+    собственных, когда вы их бьете.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: ULTIMATE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      effects:
+      - STEAL_GUARD
+    '2':
+      chance: 20
+      effects:
+      - STEAL_GUARD
+    '3':
+      chance: 30
+      effects:
+      - STEAL_GUARD
+pickpocket:
+  display: '%group-color%Карманник'
+  description: |-
+    Шанс украсть часть
+    денег с противника.
+  applies-to: Меч, Топор
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+  - ALL_SWORD
+  - ALL_AXE
+  levels:
+    '1':
+      chance: 5
+      cooldown: 80
+      effects:
+      - STEAL_MONEY:<random number>50-500</random number>
+      - PLAY_SOUND_OUTLOUD:NOTE_STICKS:10
+      - ACTION_BAR:§r§6§lВЫ ОБВОРОВАНЫ НА §r§a§l%random%$ @Victim
+    '2':
+      chance: 10
+      cooldown: 80
+      effects:
+      - STEAL_MONEY:<random number>50-500</random number>
+      - PLAY_SOUND_OUTLOUD:NOTE_STICKS:10
+      - ACTION_BAR:§r§6§lВЫ ОБВОРОВАНЫ НА §r§a§l%random%$ @Victim
+    '3':
+      chance: 15
+      cooldown: 80
+      effects:
+      - STEAL_MONEY:<random number>50-500</random number>
+      - PLAY_SOUND_OUTLOUD:NOTE_STICKS:10
+      - ACTION_BAR:§r§6§lВЫ ОБВОРОВАНЫ НА §r§a§l%random%$ @Victim
+disarm:
+  display: '%group-color%Разоружение'
+  description: Шанс обезоружить противника.
+  applies-to: Меч, Топор
+  type: ATTACK
+  settings:
+    showActionBar: true
+  group: ELITE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 1
+      cooldown: 40
+      effects:
+        - DISARM @Victim
+    '2':
+      chance: 2
+      cooldown: 40
+      effects:
+        - DISARM @Victim
+    '3':
+      chance: 3
+      cooldown: 40
+      effects:
+        - DISARM @Victim
+bonecrusher:
+  display: '%group-color%Крушитель костей'
+  description: Увеличивает урон, наносимый скелетам.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 1
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 1
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      cooldown: 1
+      conditions:
+        - '%mob type% = SKELETON : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+deathpunch:
+  display: '%group-color%Ходячие мертвецы'
+  description: Увеличивает урон, наносимый зомби.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 1
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 1
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      cooldown: 1
+      conditions:
+        - '%mob type% = ZOMBIE : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+immolate:
+  display: '%group-color%Арахнофобия'
+  description: Увеличивает урон, наносимый паукам.
+  applies-to: Меч, Топор
+  type: ATTACK_MOB
+  group: SIMPLE
+  applies:
+    - ALL_SWORD
+    - ALL_AXE
+  levels:
+    '1':
+      chance: 25
+      cooldown: 1
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '2':
+      chance: 50
+      cooldown: 1
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+    '3':
+      chance: 75
+      cooldown: 1
+      conditions:
+        - '%mob type% = SPIDER : %allow%'
+      effects:
+        - INCREASE_DAMAGE:<random number>10-40</random number> @Attacker
+riki:
+  display: '%group-color%Рики'
+  description: |-
+    Получайте меньше урона
+    при ударах сзади по вам.
+  applies-to: Броня
+  type: DEFENSE
+  group: ELITE
+  applies:
+  - ALL_ARMOR
+  levels:
+    '1':
+      chance: 1
+      cooldown: 5
+      conditions:
+      - '%damage from behind% = TRUE : %continue%'
+      effects:
+      - NEGATE_DAMAGE:<random number>1-35</random number>
+    '2':
+      chance: 2
+      cooldown: 5
+      conditions:
+      - '%damage from behind% = TRUE : %continue%'
+      effects:
+      - NEGATE_DAMAGE:<random number>1-35</random number>
+    '3':
+      chance: 3
+      cooldown: 5
+      conditions:
+      - '%damage from behind% = TRUE : %continue%'
+      effects:
+      - NEGATE_DAMAGE:<random number>1-35</random number>
+skillswipe:
+  display: '%group-color%Навык'
+  description: |-
+    Шанс украсть часть
+    опыта с противника
+  applies-to: Меч, Топор
+  type: ATTACK
+  group: ULTIMATE
+  applies:
+  - ALL_SWORD
+  - ALL_AXE
+  levels:
+    '1':
+      chance: 10
+      cooldown: 10
+      effects:
+      - STEAL_EXP:<random number>25-125</random number> @Attacker
+    '2':
+      chance: 15
+      cooldown: 8
+      effects:
+      - STEAL_EXP:<random number>25-175</random number> @Attacker
+    '3':
+      chance: 20
+      cooldown: 8
+      effects:
+      - STEAL_EXP:<random number>25-225</random number> @Attacker
